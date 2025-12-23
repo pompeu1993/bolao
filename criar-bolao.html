@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta name="description" content="Crie um novo bolão com seus amigos" />
+    <title>Criar Novo Bolão - Bolão dos Amigos</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec37",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102213",
+                        "surface-dark": "#1c2e20",
+                        "surface-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+
+    <style>
+        /* Custom scrollbar hiding */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased selection:bg-primary selection:text-black pb-28">
+
+    <!-- Header -->
+    <header
+        class="sticky top-0 z-50 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-gray-200 dark:border-white/5">
+        <div class="flex items-center justify-between px-4 py-4 max-w-md mx-auto">
+            <a href="dashboard.html"
+                class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+                <span class="material-symbols-outlined text-2xl">close</span>
+            </a>
+            <h1 class="text-lg font-bold leading-tight tracking-tight">Criar Novo Bolão</h1>
+            <button
+                class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors opacity-0 pointer-events-none">
+                <span class="material-symbols-outlined text-2xl">help</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Form -->
+    <main class="flex flex-col w-full max-w-md mx-auto">
+
+        <!-- Step 1: Basic Info -->
+        <section class="p-4 flex flex-col items-center gap-6 mt-2">
+            <!-- Group Image Upload -->
+            <div class="relative group cursor-pointer">
+                <div
+                    class="w-24 h-24 rounded-full bg-surface-light dark:bg-surface-dark border-2 border-dashed border-gray-300 dark:border-white/20 flex items-center justify-center overflow-hidden transition-all group-hover:border-primary">
+                    <span
+                        class="material-symbols-outlined text-3xl text-gray-400 dark:text-white/40 group-hover:text-primary">add_a_photo</span>
+                </div>
+                <div class="absolute bottom-0 right-0 bg-primary text-black rounded-full p-1.5 shadow-lg">
+                    <span class="material-symbols-outlined text-sm font-bold">edit</span>
+                </div>
+            </div>
+
+            <!-- Name Input -->
+            <div class="w-full">
+                <label class="block text-sm font-medium text-gray-500 dark:text-gray-400 mb-2 ml-1" for="pool-name">
+                    Nome do Grupo
+                </label>
+                <div class="relative">
+                    <input
+                        class="w-full h-14 pl-4 pr-4 bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-white/10 rounded-xl focus:ring-2 focus:ring-primary/50 focus:border-primary text-base placeholder:text-gray-400 dark:placeholder:text-white/30 transition-all"
+                        id="pool-name" placeholder="Ex: Os Reis do Palpite 2024" type="text" />
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 2: Modalidade (Sports) -->
+        <section class="mt-4">
+            <div class="px-4 pb-3 flex items-center justify-between">
+                <h3 class="text-lg font-bold">Modalidade</h3>
+                <button class="text-xs font-medium text-primary hover:underline">Ver todas</button>
+            </div>
+            <div class="flex gap-3 px-4 overflow-x-auto no-scrollbar pb-2">
+                <!-- Selected Item: Sorteio -->
+                <button
+                    class="flex flex-col items-center justify-center gap-2 min-w-[100px] h-28 rounded-2xl bg-surface-light dark:bg-surface-dark border-2 border-primary shadow-[0_0_15px_rgba(19,236,55,0.15)] relative shrink-0 transition-transform active:scale-95">
+                    <div
+                        class="absolute top-2 right-2 w-5 h-5 bg-primary rounded-full flex items-center justify-center">
+                        <span class="material-symbols-outlined text-black text-sm font-bold">check</span>
+                    </div>
+                    <span class="material-symbols-outlined text-3xl text-primary">casino</span>
+                    <span class="text-sm font-bold">Sorteio</span>
+                </button>
+
+                <!-- Unselected Item: Futebol -->
+                <button
+                    class="flex flex-col items-center justify-center gap-2 min-w-[100px] h-28 rounded-2xl bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-white/5 hover:border-gray-300 dark:hover:border-white/20 shrink-0 transition-transform active:scale-95 text-gray-500 dark:text-gray-400">
+                    <span class="material-symbols-outlined text-3xl">sports_soccer</span>
+                    <span class="text-sm font-medium">Futebol</span>
+                </button>
+
+                <!-- Unselected Items -->
+                <button
+                    class="flex flex-col items-center justify-center gap-2 min-w-[100px] h-28 rounded-2xl bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-white/5 hover:border-gray-300 dark:hover:border-white/20 shrink-0 transition-transform active:scale-95 text-gray-500 dark:text-gray-400">
+                    <span class="material-symbols-outlined text-3xl">sports_basketball</span>
+                    <span class="text-sm font-medium">Basquete</span>
+                </button>
+
+                <button
+                    class="flex flex-col items-center justify-center gap-2 min-w-[100px] h-28 rounded-2xl bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-white/5 hover:border-gray-300 dark:hover:border-white/20 shrink-0 transition-transform active:scale-95 text-gray-500 dark:text-gray-400">
+                    <span class="material-symbols-outlined text-3xl">sports_motorsports</span>
+                    <span class="text-sm font-medium">Fórmula 1</span>
+                </button>
+
+                <button
+                    class="flex flex-col items-center justify-center gap-2 min-w-[100px] h-28 rounded-2xl bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-white/5 hover:border-gray-300 dark:hover:border-white/20 shrink-0 transition-transform active:scale-95 text-gray-500 dark:text-gray-400">
+                    <span class="material-symbols-outlined text-3xl">sports_tennis</span>
+                    <span class="text-sm font-medium">Tênis</span>
+                </button>
+            </div>
+        </section>
+
+        <div class="h-px bg-gray-200 dark:bg-white/5 mx-4 my-6"></div>
+
+        <!-- Step 3: Rules -->
+        <section class="px-4">
+            <h3 class="text-lg font-bold mb-4">Regras de Pontuação</h3>
+            <div class="space-y-3">
+                <!-- Option 1: Classic (Active) -->
+                <label
+                    class="flex items-start gap-4 p-4 rounded-xl bg-surface-light dark:bg-surface-dark border-2 border-primary cursor-pointer relative overflow-hidden">
+                    <div
+                        class="absolute top-0 right-0 px-3 py-1 bg-primary text-black text-[10px] font-bold uppercase tracking-wider rounded-bl-xl">
+                        Popular
+                    </div>
+                    <div class="flex items-center h-6 mt-0.5">
+                        <input checked="" class="w-5 h-5 text-primary border-gray-300 focus:ring-primary bg-transparent"
+                            name="rules" type="radio" />
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-bold text-base text-slate-900 dark:text-white mb-1">Clássico</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 leading-snug">
+                            Placar exato vale <strong>10 pts</strong>. Acertar o vencedor e saldo vale <strong>5
+                                pts</strong>.
+                        </p>
+                    </div>
+                </label>
+
+                <!-- Option 2: Simple -->
+                <label
+                    class="flex items-start gap-4 p-4 rounded-xl bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-white/5 hover:border-gray-300 dark:hover:border-white/20 cursor-pointer transition-colors">
+                    <div class="flex items-center h-6 mt-0.5">
+                        <input
+                            class="w-5 h-5 text-primary border-gray-300 focus:ring-primary bg-transparent border-gray-600"
+                            name="rules" type="radio" />
+                    </div>
+                    <div class="flex-1">
+                        <p class="font-bold text-base text-slate-900 dark:text-white mb-1">Simples (1x2)</p>
+                        <p class="text-sm text-gray-500 dark:text-gray-400 leading-snug">
+                            Apenas quem acerta o vencedor (casa, fora ou empate) pontua. Fixo <strong>3 pts</strong>.
+                        </p>
+                    </div>
+                </label>
+            </div>
+        </section>
+
+        <div class="h-px bg-gray-200 dark:bg-white/5 mx-4 my-6"></div>
+
+        <!-- Step 4: Invite Friends -->
+        <section class="px-4 mb-4">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold">Convidar Galera</h3>
+                <span class="text-xs text-gray-500 bg-gray-200 dark:bg-white/10 px-2 py-1 rounded-md">Opcional</span>
+            </div>
+            <div class="flex items-center gap-3 overflow-x-auto no-scrollbar pb-2">
+                <!-- Add Button -->
+                <button class="flex flex-col items-center justify-center gap-2 shrink-0 group">
+                    <div
+                        class="w-14 h-14 rounded-full bg-surface-light dark:bg-surface-dark border border-dashed border-gray-400 dark:border-white/30 flex items-center justify-center group-hover:border-primary group-hover:bg-primary/10 transition-all">
+                        <span
+                            class="material-symbols-outlined text-2xl text-gray-500 dark:text-white/50 group-hover:text-primary">person_add</span>
+                    </div>
+                    <span class="text-xs font-medium text-gray-500 dark:text-gray-400">Adicionar</span>
+                </button>
+
+                <div class="w-px h-10 bg-gray-200 dark:bg-white/10 shrink-0 mx-1"></div>
+
+                <!-- Friend 1 -->
+                <div class="flex flex-col items-center gap-2 shrink-0 relative">
+                    <div class="w-14 h-14 rounded-full p-0.5 border-2 border-primary relative">
+                        <img alt="Avatar of user João" class="w-full h-full rounded-full object-cover"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsvsrfXVeFDMeduFU_18b59wX5I7hN_tIP2lYFZbliaTEY9X8XvV_Uouuf1Da8EzfO2R9hJOeanOdAnMnlfcPm46srbnFjXg3X4rRedhti4HR4phRaG4KI6sf3924SS9tJ6YsezGca5kW_Mh2PuIlpBZriMB8S7FPv5d5TpVSAsNWFMvYN6ljkFjZbpHcA7U-OQAKS1hrgXdkhNowJhrSCNsKJp90RYBojSM7AJdlTq9DhyBChUx5RDzCiHG457qF4KZHBQZRTGkyB" />
+                        <div
+                            class="absolute -top-1 -right-1 w-5 h-5 bg-background-light dark:bg-background-dark rounded-full flex items-center justify-center">
+                            <span
+                                class="material-symbols-outlined text-xs text-red-500 font-bold cursor-pointer">remove_circle</span>
+                        </div>
+                    </div>
+                    <span class="text-xs font-medium text-white">João</span>
+                </div>
+
+                <!-- Friend 2 -->
+                <div class="flex flex-col items-center gap-2 shrink-0 relative">
+                    <div class="w-14 h-14 rounded-full p-0.5 border-2 border-transparent relative">
+                        <img alt="Avatar of user Ana"
+                            class="w-full h-full rounded-full object-cover opacity-60 grayscale"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRZnD39kaLWbn7_Uip3pkWWdumh-HlFBkqJsaPQz0IJbK4Xbgullzxs0Bt7ozvyq4ugxNFGwieov5NMlzS6sFicJc47n3jI1lLx0DLOVXf1qOHESf7SYY7BbPc77Hi0NymxH4_mQ8lc96zh0tobJ1iWCSnfTlg6hD0kcEfwpkim9ew1INassxfKxHrEtA1IIptM6w8RcZaLFrv81Q1ULAhfn7LkN56ORTvtNW7bNqHRa10XQfVVIgS6gZ59So5TcXLgrscbPQcFhQr" />
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div
+                                class="w-5 h-5 rounded-full bg-primary flex items-center justify-center shadow-lg cursor-pointer hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-black text-[14px] font-bold">add</span>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="text-xs font-medium text-gray-500">Ana</span>
+                </div>
+
+                <!-- Friend 3 -->
+                <div class="flex flex-col items-center gap-2 shrink-0 relative">
+                    <div class="w-14 h-14 rounded-full p-0.5 border-2 border-transparent relative">
+                        <img alt="Avatar of user Carlos"
+                            class="w-full h-full rounded-full object-cover opacity-60 grayscale"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBw_twkp5_s4fgFn9CYshw1RwF3M28xpGVA3ZVcoqWnZ7BuuE66ZTKoil35Y_84Z2UIAs7h-7elYjxDci3EQnw9GMxwvGKXAm82wEmgM-cgYAM3V9K1yl3Q7Py4ePwiyXkvz_Zim7bbxyhJDl0PAqBkTPJ8kIcLPj15Ri74_pNmtO3PbxlzQTDBBw3h1bLRo18MjXncsZOERH4VzcK8BJ1HrtAuLK2q9A7fPvQU6liqIAwtc-8y1iK8xHwpo_smEsbZ2S_El0R3gGZp" />
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div
+                                class="w-5 h-5 rounded-full bg-primary flex items-center justify-center shadow-lg cursor-pointer hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-black text-[14px] font-bold">add</span>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="text-xs font-medium text-gray-500">Carlos</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Sticky Footer -->
+    <footer
+        class="fixed bottom-0 left-0 w-full bg-background-light dark:bg-background-dark border-t border-gray-200 dark:border-white/5 p-4 z-50">
+        <div class="max-w-md mx-auto flex items-center gap-4">
+            <div class="flex-1">
+                <p class="text-[10px] text-gray-500 dark:text-gray-400 uppercase tracking-wider font-bold mb-1">
+                    Total Estimado
+                </p>
+                <p class="text-sm font-bold text-slate-900 dark:text-white">
+                    R$ 0,00 <span class="font-normal text-gray-500 text-xs">/ Grátis</span>
+                </p>
+            </div>
+            <button onclick="handleCreatePool()"
+                class="flex-2 bg-primary hover:bg-[#0fd630] active:scale-[0.98] transition-all text-black font-bold text-base h-14 px-8 rounded-xl flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(19,236,55,0.2)]">
+                <span>Criar Bolão</span>
+                <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        function handleCreatePool() {
+            const poolName = document.getElementById('pool-name').value;
+
+            if (!poolName || poolName.trim() === '') {
+                alert('Por favor, insira um nome para o bolão!');
+                return;
+            }
+
+            // Aqui você adicionaria a lógica para criar o bolão
+            alert(`Bolão "${poolName}" criado com sucesso!\n\n(Funcionalidade em desenvolvimento)`);
+
+            // Redireciona de volta para o dashboard
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 1000);
+        }
+    </script>
+</body>
+
+</html>

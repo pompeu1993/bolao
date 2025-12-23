@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta name="description" content="Gerencie seus bolões, veja rankings e faça palpites com seus amigos" />
+    <title>Meus Bolões - Bolão dos Amigos</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Theme Config -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec37",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102213",
+                        "surface-dark": "#1a2c1e",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+
+    <style>
+        /* Custom scrollbar hiding for clean UI */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased selection:bg-primary selection:text-background-dark">
+
+    <div
+        class="relative flex min-h-screen w-full max-w-md mx-auto flex-col overflow-x-hidden pb-24 shadow-2xl border-x border-slate-200 dark:border-white/5">
+
+        <!-- Top App Bar -->
+        <header
+            class="sticky top-0 z-20 flex items-center justify-between px-4 py-4 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md">
+            <div class="flex items-center gap-3">
+                <div class="relative group cursor-pointer">
+                    <div class="bg-center bg-no-repeat bg-cover rounded-full h-10 w-10 border-2 border-primary/20"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAZM9jiYcy3wPYn5oy5HlFmf4L-7-CMOiwH-OfB55uHZA7q-sIXWhcR1v8Py1IHSFKJPHVL3I1FMs4a2XnUmW5iADc4O7RP3OSRYGQeugcDUoUjoSDgUcPjowdS_gLOFn8-6qrizDy_MtpE2L7LARj9aAfH7_XMsmeTaZhk9r-C1iXfTFdcjXHcFTbyr5usIPawezvSw1oiePDhrqCH057m-X1jq07XX5ub2AEt_bzWN0d1RBVijG34dcxqxu_0KEiqtLNaJGHy4Gcy");'>
+                    </div>
+                    <div
+                        class="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-primary border-2 border-background-dark">
+                    </div>
+                </div>
+                <h1 class="text-xl font-bold tracking-tight">Meus Bolões</h1>
+            </div>
+            <button
+                class="flex items-center justify-center h-10 w-10 rounded-full bg-transparent hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+                <span aria-hidden="true" class="material-symbols-outlined text-2xl">notifications</span>
+            </button>
+        </header>
+
+        <!-- Chips / Filters -->
+        <div class="flex w-full overflow-x-auto scrollbar-hide px-4 gap-3 py-2 mb-2">
+            <button
+                class="flex items-center justify-center px-5 h-9 rounded-full bg-primary text-background-dark font-bold text-sm shadow-sm shadow-primary/20 whitespace-nowrap transition-transform active:scale-95">
+                Todos
+            </button>
+            <button
+                class="flex items-center justify-center px-5 h-9 rounded-full bg-white dark:bg-surface-dark border border-slate-200 dark:border-white/5 text-slate-600 dark:text-gray-300 font-medium text-sm whitespace-nowrap transition-colors hover:bg-slate-50 dark:hover:bg-white/5 active:scale-95">
+                Ativos
+            </button>
+            <button
+                class="flex items-center justify-center px-5 h-9 rounded-full bg-white dark:bg-surface-dark border border-slate-200 dark:border-white/5 text-slate-600 dark:text-gray-300 font-medium text-sm whitespace-nowrap transition-colors hover:bg-slate-50 dark:hover:bg-white/5 active:scale-95">
+                Finalizados
+            </button>
+            <button
+                class="flex items-center justify-center px-5 h-9 rounded-full bg-white dark:bg-surface-dark border border-slate-200 dark:border-white/5 text-slate-600 dark:text-gray-300 font-medium text-sm whitespace-nowrap transition-colors hover:bg-slate-50 dark:hover:bg-white/5 active:scale-95">
+                Convites
+                <span
+                    class="ml-2 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-[10px] text-white">2</span>
+            </button>
+        </div>
+
+        <!-- List Content -->
+        <main class="flex-1 flex flex-col px-4 gap-4 mt-2">
+
+            <!-- List Item 1: Active -->
+            <div onclick="window.location.href='detalhes-bolao.html'"
+                class="group relative flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-surface-dark p-4 shadow-sm border border-slate-100 dark:border-white/5 active:scale-[0.99] transition-all duration-200 cursor-pointer">
+                <div class="flex items-start justify-between gap-4">
+                    <div class="flex gap-4">
+                        <div
+                            class="relative shrink-0 overflow-hidden rounded-xl h-16 w-16 bg-slate-100 dark:bg-white/5">
+                            <div class="absolute inset-0 bg-center bg-cover transition-transform duration-500 group-hover:scale-110"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCHVRlzdWsVZmSmXcBf4SVM4gwYIZz0w6EowRzDqcugoEFEiz-0uH8_EVOLkKGxu_BlhOB_Fj11n66qyxZ1CDCCiX4U6kU9gCAd4ux5bXGW7pEpPPFtXMGywpYqQlGSvG8k5bnZEggKubRvtP5U7yT5Y6h9-yx7oPGs1ZNrfvvQFj1kTy5Rp8MmBNlxdKE66_L4G1qH5NlExmwzjevWNw9ksJ67j-RouS0NmtnsMEHlee49MByfe7RQKyT9PujjDU7JoLC_24iJtmlT");'>
+                            </div>
+                        </div>
+                        <div class="flex flex-col pt-0.5">
+                            <h3
+                                class="text-base font-bold leading-tight mb-1 group-hover:text-primary transition-colors">
+                                Sorteio #3847
+                            </h3>
+                            <div
+                                class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-gray-400 font-medium">
+                                <span class="flex items-center gap-1 text-primary">
+                                    <span class="h-1.5 w-1.5 rounded-full bg-primary"></span>
+                                    Ativo
+                                </span>
+                                <span class="h-3 w-px bg-slate-300 dark:bg-white/20"></span>
+                                <span>12 Participantes</span>
+                            </div>
+                            <p class="mt-2 text-xs font-medium text-slate-400 dark:text-gray-500">
+                                Próximo jogo: Hoje, 21:30
+                            </p>
+                        </div>
+                    </div>
+                    <button
+                        class="shrink-0 text-slate-400 dark:text-gray-500 group-hover:text-primary transition-colors">
+                        <span class="material-symbols-outlined">chevron_right</span>
+                    </button>
+                </div>
+                <div
+                    class="absolute inset-0 rounded-2xl ring-1 ring-inset ring-black/5 dark:ring-white/5 pointer-events-none">
+                </div>
+            </div>
+
+            <!-- List Item 2: Active -->
+            <div onclick="window.location.href='detalhes-bolao.html'"
+                class="group relative flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-surface-dark p-4 shadow-sm border border-slate-100 dark:border-white/5 active:scale-[0.99] transition-all duration-200 cursor-pointer">
+                <div class="flex items-start justify-between gap-4">
+                    <div class="flex gap-4">
+                        <div
+                            class="relative shrink-0 overflow-hidden rounded-xl h-16 w-16 bg-slate-100 dark:bg-white/5">
+                            <div class="absolute inset-0 bg-center bg-cover transition-transform duration-500 group-hover:scale-110"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDJdw87AUXPOjiq1V8uEv709wkzPJ_dd580EkL2aBIUIYxHIunSAUsC6bb5BqszMwnHGcOBdRGjrIfiN_qFGyCJQ0oymHeK1ahWAXvkkXZuGnQ3QU_kqDg7NapLrzAlNi31qMQZ5u74rhQV84XUyAuRMTJ2rpW6yd-3OZz_8XvinQ3OARUcu5KS7pYF0vjGbWb1wwiIOIJIAMDIrUiXiScrdJ0aypl9bm0T6u4OenlUf_s6BpHNcz6zYWmrqPoG-Drb280yMnNlya5Z");'>
+                            </div>
+                        </div>
+                        <div class="flex flex-col pt-0.5">
+                            <h3
+                                class="text-base font-bold leading-tight mb-1 group-hover:text-primary transition-colors">
+                                Sorteio #1592
+                            </h3>
+                            <div
+                                class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-gray-400 font-medium">
+                                <span class="flex items-center gap-1 text-primary">
+                                    <span class="h-1.5 w-1.5 rounded-full bg-primary"></span>
+                                    Ativo
+                                </span>
+                                <span class="h-3 w-px bg-slate-300 dark:bg-white/20"></span>
+                                <span>5 Participantes</span>
+                            </div>
+                            <p class="mt-2 text-xs font-medium text-slate-400 dark:text-gray-500">
+                                Seus palpites pendentes: 2
+                            </p>
+                        </div>
+                    </div>
+                    <button
+                        class="shrink-0 text-slate-400 dark:text-gray-500 group-hover:text-primary transition-colors">
+                        <span class="material-symbols-outlined">chevron_right</span>
+                    </button>
+                </div>
+                <div
+                    class="absolute inset-0 rounded-2xl ring-1 ring-inset ring-black/5 dark:ring-white/5 pointer-events-none">
+                </div>
+            </div>
+
+            <!-- List Item 3: Finished -->
+            <div onclick="window.location.href='detalhes-bolao.html'"
+                class="group relative flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-surface-dark p-4 shadow-sm border border-slate-100 dark:border-white/5 opacity-80 hover:opacity-100 active:scale-[0.99] transition-all duration-200 cursor-pointer">
+                <div class="flex items-start justify-between gap-4">
+                    <div class="flex gap-4">
+                        <div
+                            class="relative shrink-0 overflow-hidden rounded-xl h-16 w-16 bg-slate-100 dark:bg-white/5 grayscale group-hover:grayscale-0 transition-all">
+                            <div class="absolute inset-0 bg-center bg-cover"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuApe18sUJNEwDp-Ft3cv2vsW4uxb1q_uWaA3z9NC539YpRulRoUfRUULo7CDhWzgRZeTC1rX5_zfoOg8_fs2FHXvuSxt75IFqnw-Omrtp59gwsDAocozSqITEHqQFk7r7kutFWTe8XtfjOe38hihkHtworzdNWQcIgSXqtcddeQ15BR3pZQ52_urT1jxFZIisfBaD3JyvMzSU9HmyMRCoTE0KL861Zht9hE5dd6Df4FPIcMBacix3ouxfp537KzYvLlKOUy6VbSWfoi");'>
+                            </div>
+                        </div>
+                        <div class="flex flex-col pt-0.5">
+                            <h3 class="text-base font-bold leading-tight mb-1 text-slate-700 dark:text-slate-300">
+                                Sorteio #7261
+                            </h3>
+                            <div
+                                class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-gray-400 font-medium">
+                                <span class="flex items-center gap-1 text-slate-400 dark:text-gray-500">
+                                    <span class="material-symbols-outlined text-[14px]">flag</span>
+                                    Finalizado
+                                </span>
+                            </div>
+                            <p class="mt-2 text-xs font-medium text-slate-400 dark:text-gray-500">
+                                Vencedor: <span class="text-primary font-bold">João S.</span> 🏆
+                            </p>
+                        </div>
+                    </div>
+                    <button class="shrink-0 text-slate-300 dark:text-gray-600">
+                        <span class="material-symbols-outlined">chevron_right</span>
+                    </button>
+                </div>
+                <div
+                    class="absolute inset-0 rounded-2xl ring-1 ring-inset ring-black/5 dark:ring-white/5 pointer-events-none">
+                </div>
+            </div>
+
+            <!-- List Item 4: Finished -->
+            <div onclick="window.location.href='detalhes-bolao.html'"
+                class="group relative flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-surface-dark p-4 shadow-sm border border-slate-100 dark:border-white/5 opacity-80 hover:opacity-100 active:scale-[0.99] transition-all duration-200 cursor-pointer">
+                <div class="flex items-start justify-between gap-4">
+                    <div class="flex gap-4">
+                        <div
+                            class="relative shrink-0 overflow-hidden rounded-xl h-16 w-16 bg-slate-100 dark:bg-white/5 grayscale group-hover:grayscale-0 transition-all">
+                            <div class="absolute inset-0 bg-center bg-cover"
+                                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDCJSS6iZQlx3zP_4qY8zmM5QjXJNTde8InbWZdTtLuDApshF87QrbE_-_b05ceqWtgFqRQcvYPD9LCJ-dMCGXlSCd-FuWyAdZDBRyjxtmvd4XGRLlqD3YiKR2hfgI9hs8tULJXUuaV1cXtIoKOJgR-KJ_xlAL80LkQQr3xmxBeAXT_hbvYM2InOiTtjT_7yeOX9O3bkPoX6jumBfPljyrdYm_OiTkx-2b_B1rnBTymmAdM8sC-d4Tz-uUBcpa1w-EZFSkLgBIlDSag");'>
+                            </div>
+                        </div>
+                        <div class="flex flex-col pt-0.5">
+                            <h3 class="text-base font-bold leading-tight mb-1 text-slate-700 dark:text-slate-300">
+                                Sorteio #4925
+                            </h3>
+                            <div
+                                class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-gray-400 font-medium">
+                                <span class="flex items-center gap-1 text-slate-400 dark:text-gray-500">
+                                    <span class="material-symbols-outlined text-[14px]">flag</span>
+                                    Finalizado
+                                </span>
+                            </div>
+                            <p class="mt-2 text-xs font-medium text-slate-400 dark:text-gray-500">
+                                Você ficou em: <span class="text-white font-bold">3º Lugar</span>
+                            </p>
+                        </div>
+                    </div>
+                    <button class="shrink-0 text-slate-300 dark:text-gray-600">
+                        <span class="material-symbols-outlined">chevron_right</span>
+                    </button>
+                </div>
+                <div
+                    class="absolute inset-0 rounded-2xl ring-1 ring-inset ring-black/5 dark:ring-white/5 pointer-events-none">
+                </div>
+            </div>
+        </main>
+
+        <!-- Floating Action Button (FAB) -->
+        <a href="criar-bolao.html" aria-label="Criar Novo Bolão"
+            class="fixed bottom-24 z-40 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary text-background-dark shadow-lg shadow-primary/30 transition-transform active:scale-90 hover:brightness-110 right-[25px] min-[450px]:right-auto min-[450px]:left-1/2 min-[450px]:ml-[143px]">
+            <span class="material-symbols-outlined text-[32px] font-semibold">add</span>
+        </a>
+
+        <!-- Bottom Navigation -->
+        <nav
+            class="fixed bottom-0 left-1/2 -translate-x-1/2 z-30 w-full max-w-md border-t border-slate-200 dark:border-white/5 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-lg pb-safe">
+            <div class="flex h-16 items-center justify-around px-2">
+                <a class="flex flex-1 flex-col items-center gap-1 py-1 text-primary" href="dashboard.html">
+                    <span class="material-symbols-outlined filled">sports_soccer</span>
+                    <span class="text-[10px] font-bold">Meus Bolões</span>
+                </a>
+                <a class="flex flex-1 flex-col items-center gap-1 py-1 text-slate-400 dark:text-gray-500 hover:text-slate-600 dark:hover:text-gray-300 transition-colors"
+                    href="explorar.html">
+                    <span class="material-symbols-outlined">explore</span>
+                    <span class="text-[10px] font-medium">Explorar</span>
+                </a>
+                <a class="flex flex-1 flex-col items-center gap-1 py-1 text-slate-400 dark:text-gray-500 hover:text-slate-600 dark:hover:text-gray-300 transition-colors"
+                    href="ranking.html">
+                    <span class="material-symbols-outlined">leaderboard</span>
+                    <span class="text-[10px] font-medium">Ranking</span>
+                </a>
+                <a class="flex flex-1 flex-col items-center gap-1 py-1 text-slate-400 dark:text-gray-500 hover:text-slate-600 dark:hover:text-gray-300 transition-colors"
+                    href="perfil.html">
+                    <span class="material-symbols-outlined">person</span>
+                    <span class="text-[10px] font-medium">Perfil</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Safe area padding for bottom nav -->
+        <div class="h-6 w-full"></div>
+    </div>
+
+    <!-- Decorative Gradient overlay for a bit of atmosphere -->
+    <div
+        class="fixed top-0 left-0 w-full h-[300px] bg-gradient-to-b from-primary/5 to-transparent pointer-events-none z-0">
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta name="description"
+        content="Bolão Online dos Amigos - Crie ligas, dê seus palpites e dispute a liderança do ranking da galera" />
+    <meta name="keywords" content="bolão, palpites, esportes, futebol, apostas, amigos, ranking" />
+    <title>Tela Inicial - Bolão dos Amigos</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind Config -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec37",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102213",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "2xl": "2rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+
+    <style>
+        /* Custom styles for subtle background patterns */
+        .bg-pattern {
+            background-image: radial-gradient(circle at 1px 1px, rgba(19, 236, 55, 0.15) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-gray-900 dark:text-white antialiased min-h-screen w-full flex flex-col relative">
+
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 z-0 pointer-events-none bg-pattern opacity-40"></div>
+
+    <!-- Gradient Overlay for depth -->
+    <div
+        class="absolute inset-0 z-0 bg-gradient-to-b from-transparent via-background-light/50 to-background-light dark:via-background-dark/50 dark:to-background-dark pointer-events-none">
+    </div>
+
+    <!-- Main Content Container -->
+    <main
+        class="relative z-10 flex flex-col min-h-screen w-full max-w-md mx-auto px-6 py-8 justify-between safe-area-inset-bottom">
+
+        <!-- Top Section: Logo & Hero Visual -->
+        <div class="flex flex-col items-center justify-center flex-grow pt-8">
+
+            <!-- App Logo Badge -->
+            <div
+                class="mb-8 p-3 bg-white/5 dark:bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl shadow-xl transform rotate-3 hover:rotate-0 transition-transform duration-500">
+                <div class="w-16 h-16 bg-primary rounded-xl flex items-center justify-center text-background-dark">
+                    <span class="material-icons text-4xl">sports_soccer</span>
+                </div>
+            </div>
+
+            <!-- Hero Image -->
+            <div class="relative w-full aspect-square max-w-[320px] mb-6">
+                <div class="absolute inset-0 bg-primary/20 blur-3xl rounded-full transform scale-75 animate-pulse">
+                </div>
+                <img alt="Grupo de amigos comemorando vitória esportiva"
+                    class="relative w-full h-full object-cover rounded-3xl shadow-2xl border-4 border-white dark:border-white/10 rotate-[-2deg] hover:rotate-0 transition-transform duration-700"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeLn8B8F2M9ixOROc3pmcROY6plScWnla5EHRj6oRhQan5X5BqkSZtPUsDUcw27AMIvFuPhc8FKgciPVV8ZkagM40Omi9-OJTFdVKYTEXefYknDC9bHwsUo2YCtEmw_csPBhVnGUrsS5jO1eaWb-zxX-vqZ0XFqPaNGIv-rzV329IYUL4CkPOvFO38OJRN3O_0leBMNbB7Uuy9cTbUYGtG7EKSB9apG6u_q3VIHyF2aTMlE6TZECJ0_fz16ne92kl7Nnbn0Lree2Zg" />
+
+                <!-- Floating Elements Decor -->
+                <div class="absolute -right-4 top-10 bg-white dark:bg-gray-800 p-2 rounded-lg shadow-lg rotate-12 animate-bounce"
+                    style="animation-duration: 3s;">
+                    <span class="text-2xl">🏆</span>
+                </div>
+                <div
+                    class="absolute -left-2 bottom-10 bg-primary text-background-dark px-3 py-1 rounded-full shadow-lg -rotate-6 font-bold text-sm">
+                    +500 pts
+                </div>
+            </div>
+
+            <!-- Headline Text -->
+            <div class="text-center space-y-3 mt-4">
+                <h1 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white leading-tight">
+                    O jogo fica melhor <br />
+                    <span class="text-primary">entre amigos.</span>
+                </h1>
+                <p class="text-gray-500 dark:text-gray-400 text-base max-w-[280px] mx-auto leading-relaxed">
+                    Crie ligas, dê seus palpites e dispute a liderança do ranking da galera.
+                </p>
+            </div>
+        </div>
+
+        <!-- Bottom Section: Actions -->
+        <div class="flex flex-col w-full gap-4 pb-6 mt-8">
+
+            <!-- Primary Action: Sign Up -->
+            <a href="cadastro.html"
+                class="group relative w-full flex items-center justify-center gap-3 bg-primary hover:bg-primary/90 text-background-dark font-bold text-lg py-4 px-6 rounded-2xl shadow-[0_0_20px_rgba(19,236,55,0.3)] transition-all transform active:scale-95">
+                <span>Criar minha conta</span>
+                <span class="material-icons text-xl group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </a>
+
+            <!-- Secondary Action: Login -->
+            <a href="login.html"
+                class="w-full flex items-center justify-center gap-2 bg-transparent border-2 border-gray-200 dark:border-white/20 hover:bg-gray-50 dark:hover:bg-white/5 text-gray-700 dark:text-white font-semibold text-lg py-4 px-6 rounded-2xl transition-all active:scale-95">
+                Já tenho conta
+            </a>
+
+            <!-- Terms -->
+            <p class="text-center text-xs text-gray-400 mt-4">
+                Ao continuar, você concorda com nossos <a class="underline hover:text-primary" href="#">Termos de
+                    Uso</a>.
+            </p>
+        </div>
+    </main>
+
+</body>
+
+</html>

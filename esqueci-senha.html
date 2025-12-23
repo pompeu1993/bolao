@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta name="description" content="Recupere o acesso à sua conta do Bolão dos Amigos" />
+    <title>Esqueci a Senha - Bolão dos Amigos</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Tailwind Config -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec37",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102213",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display antialiased text-slate-900 dark:text-white transition-colors duration-200">
+
+    <div
+        class="relative flex min-h-screen w-full max-w-md mx-auto flex-col overflow-hidden bg-background-light dark:bg-background-dark">
+
+        <!-- Header -->
+        <header
+            class="flex items-center justify-between p-4 sticky top-0 z-10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+            <a href="login.html"
+                class="flex items-center justify-center p-2 rounded-full hover:bg-slate-200 dark:hover:bg-white/10 transition-colors group">
+                <span class="material-symbols-outlined text-slate-900 dark:text-white"
+                    style="font-size: 24px;">arrow_back</span>
+            </a>
+            <h2 class="text-lg font-bold leading-tight tracking-tight text-center flex-1 pr-10">Recuperar Acesso</h2>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 flex flex-col px-6 pt-4 pb-8">
+
+            <!-- Hero Icon/Illustration -->
+            <div class="flex justify-center py-8">
+                <div
+                    class="relative flex items-center justify-center w-24 h-24 rounded-full bg-primary/10 dark:bg-primary/20 ring-1 ring-primary/30">
+                    <span class="material-symbols-outlined text-primary" style="font-size: 48px;">lock_reset</span>
+                    <!-- Decorative element -->
+                    <div
+                        class="absolute -right-1 -top-1 w-8 h-8 bg-background-light dark:bg-background-dark rounded-full flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary" style="font-size: 20px;">mail</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Text Content -->
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-extrabold tracking-tight mb-3 text-slate-900 dark:text-white">Esqueceu a senha?
+                </h1>
+                <p class="text-base font-normal text-slate-500 dark:text-slate-400 leading-relaxed px-2">
+                    Não se preocupe! Insira o seu e-mail cadastrado abaixo e nós enviaremos as instruções para você
+                    redefinir sua senha.
+                </p>
+            </div>
+
+            <!-- Form -->
+            <form class="flex flex-col gap-6" onsubmit="event.preventDefault(); handlePasswordReset();">
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-semibold text-slate-700 dark:text-slate-300 ml-1"
+                        for="email">E-mail</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <span class="material-symbols-outlined text-slate-400"
+                                style="font-size: 20px;">alternate_email</span>
+                        </div>
+                        <input
+                            class="form-input flex w-full rounded-xl border-slate-200 dark:border-[#3b543f] bg-white dark:bg-[#1c271d] text-slate-900 dark:text-white focus:border-primary focus:ring-primary h-14 pl-12 pr-4 placeholder:text-slate-400 dark:placeholder:text-[#9db9a1] text-base shadow-sm transition-all"
+                            id="email" name="email" placeholder="seu@email.com" required="" type="email" />
+                    </div>
+                </div>
+
+                <button
+                    class="mt-4 w-full h-14 bg-primary hover:bg-[#0fd630] active:scale-[0.98] transition-all rounded-xl flex items-center justify-center gap-2 shadow-[0_4px_14px_0_rgba(19,236,55,0.39)]"
+                    type="submit">
+                    <span class="text-[#0a160b] text-base font-bold">Enviar Instruções</span>
+                    <span class="material-symbols-outlined text-[#0a160b]" style="font-size: 20px;">send</span>
+                </button>
+            </form>
+
+            <!-- Spacer to push footer down -->
+            <div class="flex-1"></div>
+
+            <!-- Footer Action -->
+            <div class="mt-8 text-center">
+                <a class="inline-flex items-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-primary dark:hover:text-primary transition-colors py-2 px-4 rounded-lg"
+                    href="login.html">
+                    <span>Lembrou a senha?</span>
+                    <span
+                        class="font-bold text-slate-900 dark:text-white underline decoration-primary/50 underline-offset-4">Voltar
+                        para o Login</span>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function handlePasswordReset() {
+            const email = document.getElementById('email').value;
+
+            // Aqui você adicionaria a lógica real de recuperação de senha
+            alert(`Instruções de recuperação enviadas para: ${email}\n\n(Funcionalidade em desenvolvimento)`);
+
+            // Opcional: redirecionar para página de login após alguns segundos
+            // setTimeout(() => {
+            //     window.location.href = 'login.html';
+            // }, 2000);
+
+            return false;
+        }
+    </script>
+</body>
+
+</html>

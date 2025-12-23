@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta name="description" content="Explore novos bolões e participe com amigos" />
+    <title>Explorar - Bolão dos Amigos</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Theme Config -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec37",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102213",
+                        "surface-dark": "#1a2c1e",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+
+    <style>
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased selection:bg-primary selection:text-background-dark">
+
+    <div
+        class="relative flex min-h-screen w-full max-w-md mx-auto flex-col overflow-x-hidden pb-24 shadow-2xl border-x border-slate-200 dark:border-white/5">
+
+        <!-- Top App Bar -->
+        <header class="sticky top-0 z-20 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md px-4 py-4">
+            <h1 class="text-xl font-bold tracking-tight mb-4">Explorar</h1>
+
+            <!-- Search Bar -->
+            <div class="relative">
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <span class="material-symbols-outlined text-gray-400 text-xl">search</span>
+                </div>
+                <input
+                    class="w-full h-12 pl-11 pr-4 bg-white dark:bg-surface-dark border border-gray-200 dark:border-white/10 rounded-xl focus:ring-2 focus:ring-primary/50 focus:border-primary text-base placeholder:text-gray-400 dark:placeholder:text-white/30 transition-all"
+                    placeholder="Buscar bolões..." type="text" />
+            </div>
+        </header>
+
+        <!-- Categories -->
+        <section class="px-4 py-2">
+            <div class="flex gap-2 overflow-x-auto scrollbar-hide pb-2">
+                <button
+                    class="px-4 h-9 rounded-full bg-primary text-background-dark font-bold text-sm whitespace-nowrap transition-transform active:scale-95">
+                    Todos
+                </button>
+                <button
+                    class="px-4 h-9 rounded-full bg-white dark:bg-surface-dark border border-gray-200 dark:border-white/5 text-gray-600 dark:text-gray-300 font-medium text-sm whitespace-nowrap hover:border-gray-300 dark:hover:border-white/20 transition-colors active:scale-95">
+                    Futebol
+                </button>
+                <button
+                    class="px-4 h-9 rounded-full bg-white dark:bg-surface-dark border border-gray-200 dark:border-white/5 text-gray-600 dark:text-gray-300 font-medium text-sm whitespace-nowrap hover:border-gray-300 dark:hover:border-white/20 transition-colors active:scale-95">
+                    Basquete
+                </button>
+                <button
+                    class="px-4 h-9 rounded-full bg-white dark:bg-surface-dark border border-gray-200 dark:border-white/5 text-gray-600 dark:text-gray-300 font-medium text-sm whitespace-nowrap hover:border-gray-300 dark:hover:border-white/20 transition-colors active:scale-95">
+                    F1
+                </button>
+                <button
+                    class="px-4 h-9 rounded-full bg-white dark:bg-surface-dark border border-gray-200 dark:border-white/5 text-gray-600 dark:text-gray-300 font-medium text-sm whitespace-nowrap hover:border-gray-300 dark:hover:border-white/20 transition-colors active:scale-95">
+                    Popular
+                </button>
+            </div>
+        </section>
+
+        <!-- Content -->
+        <main class="flex-1 flex flex-col px-4 gap-4 mt-2">
+
+            <!-- Section: Em Alta -->
+            <section>
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-lg font-bold">Em Alta 🔥</h2>
+                    <button class="text-xs font-medium text-primary hover:underline">Ver todos</button>
+                </div>
+
+                <!-- Featured Card -->
+                <div
+                    class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary/20 to-primary/5 dark:from-primary/30 dark:to-primary/10 p-4 border border-primary/30 mb-3">
+                    <div class="flex gap-4">
+                        <div class="relative shrink-0 w-20 h-20 rounded-xl overflow-hidden bg-white/10">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHVRlzdWsVZmSmXcBf4SVM4gwYIZz0w6EowRzDqcugoEFEiz-0uH8_EVOLkKGxu_BlhOB_Fj11n66qyxZ1CDCCiX4U6kU9gCAd4ux5bXGW7pEpPPFtXMGywpYqQlGSvG8k5bnZEggKubRvtP5U7yT5Y6h9-yx7oPGs1ZNrfvvQFj1kTy5Rp8MmBNlxdKE66_L4G1qH5NlExmwzjevWNw9ksJ67j-RouS0NmtnsMEHlee49MByfe7RQKyT9PujjDU7JoLC_24iJtmlT"
+                                class="w-full h-full object-cover" alt="Bolão em alta" />
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-bold text-base mb-1">Brasileirão 2024 🏆</h3>
+                            <p class="text-xs text-gray-600 dark:text-gray-300 mb-2">256 participantes</p>
+                            <div class="flex gap-2">
+                                <span
+                                    class="px-2 py-1 bg-primary text-background-dark text-[10px] font-bold rounded-md">ABERTO</span>
+                                <span
+                                    class="px-2 py-1 bg-white/20 dark:bg-white/10 text-xs font-medium rounded-md">Grátis</span>
+                            </div>
+                        </div>
+                        <button class="shrink-0 text-primary hover:text-primary/80">
+                            <span class="material-symbols-outlined text-2xl">add_circle</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Recomendados -->
+            <section>
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-lg font-bold">Recomendados para Você</h2>
+                </div>
+
+                <!-- Pool Card 1 -->
+                <div
+                    class="group relative flex overflow-hidden rounded-2xl bg-white dark:bg-surface-dark p-4 shadow-sm border border-slate-100 dark:border-white/5 mb-3 active:scale-[0.99] transition-all cursor-pointer">
+                    <div class="flex gap-4 flex-1">
+                        <div
+                            class="relative shrink-0 w-16 h-16 rounded-xl overflow-hidden bg-slate-100 dark:bg-white/5">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJdw87AUXPOjiq1V8uEv709wkzPJ_dd580EkL2aBIUIYxHIunSAUsC6bb5BqszMwnHGcOBdRGjrIfiN_qFGyCJQ0oymHeK1ahWAXvkkXZuGnQ3QU_kqDg7NapLrzAlNi31qMQZ5u74rhQV84XUyAuRMTJ2rpW6yd-3OZz_8XvinQ3OARUcu5KS7pYF0vjGbWb1wwiIOIJIAMDIrUiXiScrdJ0aypl9bm0T6u4OenlUf_s6BpHNcz6zYWmrqPoG-Drb280yMnNlya5Z"
+                                class="w-full h-full object-cover transition-transform group-hover:scale-110"
+                                alt="Champions League" />
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-bold text-base mb-1 group-hover:text-primary transition-colors">Champions
+                                League</h3>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 mb-2">128 participantes • 2 amigos</p>
+                            <div class="flex gap-2">
+                                <span
+                                    class="px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-[10px] font-bold rounded-md">PREMIUM</span>
+                            </div>
+                        </div>
+                        <button
+                            class="shrink-0 text-slate-400 dark:text-gray-500 group-hover:text-primary transition-colors">
+                            <span class="material-symbols-outlined text-xl">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pool Card 2 -->
+                <div
+                    class="group relative flex overflow-hidden rounded-2xl bg-white dark:bg-surface-dark p-4 shadow-sm border border-slate-100 dark:border-white/5 mb-3 active:scale-[0.99] transition-all cursor-pointer">
+                    <div class="flex gap-4 flex-1">
+                        <div
+                            class="relative shrink-0 w-16 h-16 rounded-xl overflow-hidden bg-slate-100 dark:bg-white/5">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuApe18sUJNEwDp-Ft3cv2vsW4uxb1q_uWaA3z9NC539YpRulRoUfRUULo7CDhWzgRZeTC1rX5_zfoOg8_fs2FHXvuSxt75IFqnw-Omrtp59gwsDAocozSqITEHqQFk7r7kutFWTe8XtfjOe38hihkHtworzdNWQcIgSXqtcddeQ15BR3pZQ52_urT1jxFZIisfBaD3JyvMzSU9HmyMRCoTE0KL861Zht9hE5dd6Df4FPIcMBacix3ouxfp537KzYvLlKOUy6VbSWfoi"
+                                class="w-full h-full object-cover transition-transform group-hover:scale-110"
+                                alt="NBA 2024" />
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-bold text-base mb-1 group-hover:text-primary transition-colors">NBA 2024-25
+                            </h3>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 mb-2">89 participantes</p>
+                            <div class="flex gap-2">
+                                <span
+                                    class="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-[10px] font-bold rounded-md">GRATUITO</span>
+                            </div>
+                        </div>
+                        <button
+                            class="shrink-0 text-slate-400 dark:text-gray-500 group-hover:text-primary transition-colors">
+                            <span class="material-symbols-outlined text-xl">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pool Card 3 -->
+                <div
+                    class="group relative flex overflow-hidden rounded-2xl bg-white dark:bg-surface-dark p-4 shadow-sm border border-slate-100 dark:border-white/5 mb-3 active:scale-[0.99] transition-all cursor-pointer">
+                    <div class="flex gap-4 flex-1">
+                        <div
+                            class="relative shrink-0 w-16 h-16 rounded-xl overflow-hidden bg-slate-100 dark:bg-white/5">
+                            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCJSS6iZQlx3zP_4qY8zmM5QjXJNTde8InbWZdTtLuDApshF87QrbE_-_b05ceqWtgFqRQcvYPD9LCJ-dMCGXlSCd-FuWyAdZDBRyjxtmvd4XGRLlqD3YiKR2hfgI9hs8tULJXUuaV1cXtIoKOJgR-KJ_xlAL80LkQQr3xmxBeAXT_hbvYM2InOiTtjT_7yeOX9O3bkPoX6jumBfPljyrdYm_OiTkx-2b_B1rnBTymmAdM8sC-d4Tz-uUBcpa1w-EZFSkLgBIlDSag"
+                                class="w-full h-full object-cover transition-transform group-hover:scale-110"
+                                alt="Libertadores" />
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-bold text-base mb-1 group-hover:text-primary transition-colors">Libertadores
+                                2024</h3>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 mb-2">45 participantes • 5 amigos</p>
+                            <div class="flex gap-2">
+                                <span
+                                    class="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-[10px] font-bold rounded-md">GRATUITO</span>
+                            </div>
+                        </div>
+                        <button
+                            class="shrink-0 text-slate-400 dark:text-gray-500 group-hover:text-primary transition-colors">
+                            <span class="material-symbols-outlined text-xl">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav
+            class="fixed bottom-0 left-1/2 -translate-x-1/2 z-30 w-full max-w-md border-t border-slate-200 dark:border-white/5 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-lg pb-safe">
+            <div class="flex h-16 items-center justify-around px-2">
+                <a class="flex flex-1 flex-col items-center gap-1 py-1 text-slate-400 dark:text-gray-500 hover:text-slate-600 dark:hover:text-gray-300 transition-colors"
+                    href="dashboard.html">
+                    <span class="material-symbols-outlined">sports_soccer</span>
+                    <span class="text-[10px] font-medium">Meus Bolões</span>
+                </a>
+                <a class="flex flex-1 flex-col items-center gap-1 py-1 text-primary" href="explorar.html">
+                    <span class="material-symbols-outlined filled">explore</span>
+                    <span class="text-[10px] font-bold">Explorar</span>
+                </a>
+                <a class="flex flex-1 flex-col items-center gap-1 py-1 text-slate-400 dark:text-gray-500 hover:text-slate-600 dark:hover:text-gray-300 transition-colors"
+                    href="ranking.html">
+                    <span class="material-symbols-outlined">leaderboard</span>
+                    <span class="text-[10px] font-medium">Ranking</span>
+                </a>
+                <a class="flex flex-1 flex-col items-center gap-1 py-1 text-slate-400 dark:text-gray-500 hover:text-slate-600 dark:hover:text-gray-300 transition-colors"
+                    href="perfil.html">
+                    <span class="material-symbols-outlined">person</span>
+                    <span class="text-[10px] font-medium">Perfil</span>
+                </a>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Decorative Gradient -->
+    <div
+        class="fixed top-0 left-0 w-full h-[300px] bg-gradient-to-b from-primary/5 to-transparent pointer-events-none z-0">
+    </div>
+</body>
+
+</html>
